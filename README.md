@@ -1,19 +1,19 @@
-# Pothole Detection Lab
+# Pothole Lab - Version 1: Perceptron (OR, AND, XOR)
 
-Neural networks from a single perceptron to modern CNNs, with a web page that shows each model's output.
-Dataset: https://www.kaggle.com/datasets/atulyakumar98/pothole-detection-dataset
+1. `pip install -r requirements.txt`
+2. `python app.py`, then open http://127.0.0.1:5000
+3. Home page: paste the folder where you extracted the Kaggle dataset and press Save path.
+4. Outputs are generated automatically in the background (no Run button). Click any model on the left to see its output, graphs and images.
 
-| Folder | Models |
-|---|---|
-| `v1_perceptron` | Perceptron OR, AND, MLP XOR |
-| `v2_data_and_ann` | v1 + Data explorer, ANN |
-| `v3_cnn` | v2 + CNN, ResNet, EfficientNet, ConvNeXt |
+Outputs are saved in `outputs/` and reused on the next start. Delete that folder to regenerate everything.
+Only 2000 images are used by default; set the `MAX_IMAGES` environment variable for more.
 
-Run any version:
+## Outputs appear without pressing Run
+When `python app.py` starts it generates every model's output in the background and saves it in `outputs/`.
+Click a model on the left to see the printed values and plots; pages still generating update by themselves.
+Saved results are reused next time. To pre-generate (or refresh) without the website: `python generate_outputs.py`.
+To regenerate everything, delete the folders inside `outputs/` (or save a new dataset path on the Home page).
 
-```
-cd v3_cnn
-pip install -r requirements.txt
-python app.py
-```
-Open http://127.0.0.1:5000
+## Dataset path is remembered
+The folder is found automatically (Downloads/Desktop/Documents) or saved once from the Home page into
+`~/.pothole_lab.json` (your user folder), so updating or re-extracting the project never asks again.
