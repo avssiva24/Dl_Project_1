@@ -1,9 +1,0 @@
-venv/
-.venv/
-__pycache__/
-*.pyc
-outputs/
-dataset/
-config.json
-*.pth
-.vscode/
